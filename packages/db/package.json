@@ -22,14 +22,14 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules"
   },
   "dependencies": {
-    "@neondatabase/serverless": "1.2.1",
+    "@neondatabase/serverless": "1.2.2",
     "@virtbase/utils": "workspace:*",
     "base-x": "5.0.1",
     "drizzle-orm": "1.0.0-rc.5",
-    "ws": "8.23.0"
+    "ws": "8.23.1"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.5.17",
+    "@electric-sql/pglite": "0.6.1",
     "@types/ws": "8.18.2",
     "@virtbase/tsconfig": "workspace:*",
     "drizzle-kit": "1.0.0-rc.5",
