@@ -20,19 +20,19 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules"
   },
   "dependencies": {
-    "@daypicker/react": "10.0.2",
+    "@daypicker/react": "10.0.3",
     "@shadcn/react": "0.3.1",
     "@tanstack/react-table": "catalog:",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",
     "input-otp": "1.5.0",
-    "lucide-react": "1.77.0",
-    "motion": "14.14.0",
+    "lucide-react": "1.91.0",
+    "motion": "15.0.1",
     "next-intl": "catalog:intl",
     "next-themes": "catalog:",
     "nuqs": "catalog:",
-    "radix-ui": "1.8.1",
+    "radix-ui": "1.8.4",
     "recharts": "catalog:",
     "sonner": "catalog:",
     "tailwind-merge": "3.7.1",
@@ -46,7 +46,7 @@
     "@types/react": "catalog:react",
     "@virtbase/test-utils": "workspace:*",
     "@virtbase/tsconfig": "workspace:*",
-    "shadcn": "4.23.0",
+    "shadcn": "4.24.1",
     "typescript": "catalog:"
   }
 }
