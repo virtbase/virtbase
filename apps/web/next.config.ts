@@ -267,13 +267,11 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
     sentryUrl: process.env.SENTRY_URL,
     silent: !process.env.CI,
     widenClientFileUpload: true,
-    tunnelRoute: "/science",
-    webpack: {
-      treeshake: {
-        removeDebugLogging: true,
-      },
-      automaticVercelMonitors: true,
-    },
+    buildTimeInstrumentation: false,
+    routeManifestInjection: false,
+    suppressOnRouterTransitionStartWarning: true,
+    bundleSizeOptimizations: { excludeDebugStatements: true },
+    tunnelRoute: false,
   });
 }
 

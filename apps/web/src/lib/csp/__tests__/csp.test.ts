@@ -55,6 +55,14 @@ describe("contentSecurityPolicy", () => {
     expect(images).toContain("https://vercel.com");
   });
 
+  test("sends errors to our own Sentry and to no hosted one", () => {
+    expect(directives.get("connect-src")).toContain(
+      "https://sentry.virtbase.com",
+    );
+    expect(contentSecurityPolicy).not.toContain("sentry.io");
+    expect(contentSecurityPolicy).not.toContain("sentry-cdn.com");
+  });
+
   test("lets Stripe and the console frame load", () => {
     expect(directives.get("frame-src")).toContain("https://js.stripe.com");
     expect(directives.get("frame-src")).toContain(

@@ -15,7 +15,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { dataCollection } from "@/lib/sentry.ts";
+import { dataCollection, errorsOnly } from "@/lib/sentry.ts";
 
 declare global {
   interface Window {
@@ -65,24 +65,9 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
 
   Sentry.init({
     dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-    // Current integrations used:
-    // - replayIntegration (lazy loaded via sentry-replay-integration.tsx)
-    // - feedbackIntegration (lazy loaded via feedback-button.tsx)
-    integrations: [],
-    tracesSampleRate: 1,
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
     dataCollection,
+    // The feedback integration is added by `feedback-button.tsx`, once the
+    // button is on screen.
+    integrations: errorsOnly,
   });
 }
-
-export const onRouterTransitionStart = process.env.NEXT_PUBLIC_SENTRY_DSN
-  ? async (
-      ...args: Parameters<
-        typeof import("@sentry/nextjs").captureRouterTransitionStart
-      >
-    ) => {
-      const Sentry = await import("@sentry/nextjs");
-      Sentry.captureRouterTransitionStart(...args);
-    }
-  : undefined;

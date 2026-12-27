@@ -38,11 +38,10 @@ import { ensureLocaleCookie } from "./lib/middleware/ensure-locale-cookie.ts";
 export const config: ProxyConfig = {
   // Match all pathnames except for
   // - … if they start with `/api`, `/_next`, `/_vercel`, `/_proxy` or `/.well-known/workflow/`
-  // - … or if they start with `/science` (Sentry tunnel)
   // - … or if they are the geofeed.csv file route
   // - … the ones containing a dot (e.g. `favicon.ico`)
   matcher:
-    "/((?!api|_next|_vercel|_proxy|\\.well-known/workflow/|science|geofeed\\.csv|.*\\..*).*)",
+    "/((?!api|_next|_vercel|_proxy|\\.well-known/workflow/|geofeed\\.csv|.*\\..*).*)",
 };
 
 const intlMiddleware = createMiddleware(routing);

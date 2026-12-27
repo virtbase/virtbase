@@ -15,13 +15,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import * as Sentry from "@sentry/nextjs";
-import { dataCollection } from "@/lib/sentry.ts";
+import { describe, expect, test } from "bun:test";
+import { errorsOnly } from "../sentry.ts";
 
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
-  Sentry.init({
-    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-    tracesSampleRate: 1,
-    dataCollection,
+describe("errorsOnly", () => {
+  test("drops the integrations for tracing and sessions and keeps the others", () => {
+    const defaults = [
+      { name: "GlobalHandlers" },
+      { name: "BrowserTracing" },
+      { name: "BrowserSession" },
+      { name: "ProcessSession" },
+      { name: "Dedupe" },
+    ];
+
+    expect(errorsOnly(defaults)).toEqual([
+      { name: "GlobalHandlers" },
+      { name: "Dedupe" },
+    ]);
   });
-}
+});

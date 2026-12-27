@@ -16,12 +16,13 @@
  */
 
 import * as Sentry from "@sentry/nextjs";
-import { dataCollection } from "@/lib/sentry.ts";
+import { dataCollection, errorsOnly } from "@/lib/sentry.ts";
 
 if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
   Sentry.init({
     dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-    tracesSampleRate: 1,
     dataCollection,
+    integrations: errorsOnly,
+    tracesSampleRate: 0,
   });
 }

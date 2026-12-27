@@ -117,8 +117,7 @@ const avatarPolicy = {
 } satisfies SecurityPolicyEntry;
 
 const sentryPolicy = {
-  "connect-src": ["https://sentry.virtbase.com", "https://*.sentry.io"],
-  "script-src": ["https://*.sentry-cdn.com"],
+  "connect-src": ["https://sentry.virtbase.com"],
   // Send CSP violations to Sentry, if configured
   "report-uri": process.env.NEXT_PUBLIC_SENTRY_CSP_REPORT_URI
     ? [process.env.NEXT_PUBLIC_SENTRY_CSP_REPORT_URI]

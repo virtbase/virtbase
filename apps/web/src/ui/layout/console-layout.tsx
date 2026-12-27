@@ -21,7 +21,6 @@ import { getLocale } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { TRPCReactProvider } from "@/lib/trpc/react.tsx";
 import Document from "@/ui/document.tsx";
-import SentryReplayIntegration from "@/ui/sentry-replay-integration.tsx";
 
 /**
  * The shell both signed-in consoles render: `app.` and `admin.`.
@@ -45,7 +44,6 @@ export default async function ConsoleLayout({
             {children}
           </NextIntlClientProvider>
           <Toaster className="pointer-events-auto" closeButton />
-          <SentryReplayIntegration />
         </TRPCReactProvider>
       </NuqsAdapter>
     </Document>
