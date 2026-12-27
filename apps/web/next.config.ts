@@ -232,7 +232,7 @@ const nextConfig: NextConfig = {
     },
   ],
   serverExternalPackages: ["pdfkit"],
-  transpilePackages: ["@virtbase/email", "@virtbase/ui"],
+  transpilePackages: ["@sentry/nextjs", "@virtbase/email", "@virtbase/ui"],
 };
 
 const withNextIntl = createNextIntlPlugin({

@@ -116,7 +116,7 @@ export default async function MarketingPage({
     notFound();
   }
 
-  const MDX = page.data.body;
+  const { body: MDX } = await page.data.load();
 
   return (
     <main>

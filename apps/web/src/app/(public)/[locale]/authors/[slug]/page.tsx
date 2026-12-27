@@ -99,22 +99,22 @@ export default async function AuthorPage({
   }
 
   const t = await getExtracted();
-  const Bio = author.data.body;
+  const { body: Bio, structuredData } = await author.data.load();
   const articles = getAuthorArticles(locale, slug);
 
   return (
     <>
       <AuthorHeader author={author} />
-      <main className="relative border-border border-t">
+      <main className="relative border-t border-border">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-3 py-10 lg:px-4 xl:px-0">
-          {author.data.structuredData.contents.length > 0 && (
+          {structuredData.contents.length > 0 && (
             <Prose className="max-w-3xl">
               <Bio />
             </Prose>
           )}
           {articles.length > 0 && (
             <section className="flex flex-col gap-4">
-              <h2 className="font-medium text-foreground text-xl sm:text-2xl">
+              <h2 className="text-xl font-medium text-foreground sm:text-2xl">
                 {t("Help articles")}
               </h2>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

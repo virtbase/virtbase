@@ -60,7 +60,10 @@ the `bun` condition first. A server-external package whose `exports` has a
 `bun` entry therefore ships without the file Bun loads, and fails at runtime
 with `Cannot find module`. `outputFileTracingIncludes` in
 `apps/web/next.config.ts` adds those files back; `jose`, reached through
-`@vercel/oidc`, is the case today.
+`@vercel/oidc`, is the case today. The includes never reach the proxy's
+function. A package the proxy loads has to be bundled instead, through
+`transpilePackages`: `@sentry/nextjs` is one, and without it the build passes
+but every request fails.
 
 ## Testing
 
@@ -177,11 +180,12 @@ rather than failing.
 ## Website content
 
 Public prose lives in `packages/content`, a workspace package that holds MDX and
-no code. `apps/web/source.config.ts` points `fumadocs-mdx` at it and compiles it
-into `apps/web/.source` at build time; nothing ever imports the package. It is a
-workspace rather than a plain directory so Turborepo tracks it — `@virtbase/web`
-depends on it, so editing an MDX file invalidates the web build and typecheck
-caches.
+no code. `apps/web/src/lib/collections.ts` points `fumadocs-mdx` at it, which
+compiles each collection into imports at build time; nothing ever imports the
+package by name. It is a workspace rather than a plain directory so Turborepo
+tracks it — `@virtbase/web` depends on it, so editing an MDX file invalidates the
+web build and typecheck caches. Compiler options that apply to every document are
+in `apps/web/source.config.ts`.
 
 The collections, each loaded in `apps/web/src/lib/source.ts`:
 
@@ -293,8 +297,9 @@ UI with HTTP 200 and a `noindex` tag - a soft 404. Real 404s are decided in the
 proxy, before anything renders:
 
 - `lib/middleware/utils/missing-content.ts` checks a locale-prefixed public path
-  against the Fumadocs document lists (`.source/browser.ts`, which lists files
-  without loading them).
+  against `lib/content-documents.ts`, which lists the files through
+  `import.meta.glob` without loading them. The proxy must not import
+  `lib/source.ts`: that evaluates the frontmatter of every document.
 - `rewriteToNotFound()` rewrites to `/`, the one path no route matches, so Next
   answers with `global-not-found.tsx` and a 404. Adding an `app/page.tsx` would
   break every 404 on the site.

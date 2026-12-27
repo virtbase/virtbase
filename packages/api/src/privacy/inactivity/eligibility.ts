@@ -50,8 +50,7 @@ export type IneligibleReason =
   | "recently-active";
 
 export type Eligibility =
-  | { eligible: true }
-  | { eligible: false; reason: IneligibleReason };
+  { eligible: true } | { eligible: false; reason: IneligibleReason };
 
 /**
  * Whether an account has genuinely been abandoned.

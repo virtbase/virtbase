@@ -38,8 +38,7 @@ const ExpiryLimit = {
  * part of a forgery failed.
  */
 export type VerifiedPayload =
-  | { ok: true; data: WebSocketData }
-  | { ok: false; reason: string };
+  { ok: true; data: WebSocketData } | { ok: false; reason: string };
 
 const refuse = (reason: string): VerifiedPayload => ({ ok: false, reason });
 

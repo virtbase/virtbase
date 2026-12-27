@@ -17,13 +17,7 @@
 
 /** Widget the admin console renders for a field. */
 export type FieldWidget =
-  | "text"
-  | "textarea"
-  | "password"
-  | "number"
-  | "switch"
-  | "select"
-  | "url";
+  "text" | "textarea" | "password" | "number" | "switch" | "select" | "url";
 
 /**
  * One field of a generated admin form: what to validate it as, and what to

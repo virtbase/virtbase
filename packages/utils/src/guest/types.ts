@@ -62,10 +62,7 @@ export interface ListeningSocket {
 
 /** The host-based firewalls Virtbase knows how to read. */
 export type GuestFirewallManager =
-  | "ufw"
-  | "firewalld"
-  | "nftables"
-  | "iptables";
+  "ufw" | "firewalld" | "nftables" | "iptables";
 
 /** Proxmox's vocabulary, so host and guest rules can share one table. */
 export type FirewallAction = "ACCEPT" | "DROP" | "REJECT";

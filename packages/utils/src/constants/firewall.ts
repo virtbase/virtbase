@@ -169,8 +169,7 @@ export const ICMPV6_TYPE_NAMES = [
  * known.
  */
 export type FirewallIcmpType =
-  | (typeof ICMP_TYPE_NAMES)[number]
-  | (typeof ICMPV6_TYPE_NAMES)[number];
+  (typeof ICMP_TYPE_NAMES)[number] | (typeof ICMPV6_TYPE_NAMES)[number];
 
 /**
  * Severity of a finding about a server's exposure.

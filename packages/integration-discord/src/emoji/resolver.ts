@@ -23,9 +23,7 @@ import { emojiNameForSlug } from "./manifest.ts";
 
 /** What a template's logo is looked up from: its name, or its icon path. */
 type TemplateLike =
-  | { name?: string | null; icon?: string | null }
-  | null
-  | undefined;
+  { name?: string | null; icon?: string | null } | null | undefined;
 
 /**
  * What a server's logo is looked up from: the slug the API already resolved.

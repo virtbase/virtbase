@@ -21,12 +21,8 @@
 import type { SubjectTableName } from "../../privacy/subject-data.ts";
 import { tablesToErase } from "../../privacy/subject-data.ts";
 
-/**
- * Marks a table `eraseSubjectDataStep` deletes itself.
- *
- * @internal
- */
-export const HERE = Symbol("erased-by-this-step");
+/** Marks a table `eraseSubjectDataStep` deletes itself. */
+const HERE = Symbol("erased-by-this-step");
 
 /**
  * Where each table `SUBJECT_DATA` marks `erase` is actually destroyed.
@@ -49,12 +45,8 @@ export const HERE = Symbol("erased-by-this-step");
  * exports is a step, and a module it cannot stub drags its whole import graph
  * into the workflow bundle - where `@virtbase/utils`, reached from
  * `subject-data.ts`, fails the build over `node:crypto`.
- *
- * @internal
  */
-export const ERASURE_PLAN: Partial<
-  Record<SubjectTableName, string | typeof HERE>
-> = {
+const ERASURE_PLAN: Partial<Record<SubjectTableName, string | typeof HERE>> = {
   // Credentials, taken away up front so nothing can act mid-erasure, and
   // swept again by the terminal write.
   sessions: "claimAccountStep, then anonymizeUserStep",

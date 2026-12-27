@@ -18,7 +18,7 @@
 "use client";
 
 import type { SortedResult } from "fumadocs-core/search";
-import { useDocsSearch } from "fumadocs-core/search/client";
+import { useFetchSearch } from "fumadocs-core/search/client";
 import type { SharedProps } from "fumadocs-ui/components/dialog/search";
 import {
   SearchDialog,
@@ -42,19 +42,10 @@ export default function HelpSearch({
   ...props
 }: HelpSearchProps) {
   const locale = useLocale();
-  const { search, setSearch, query } = useDocsSearch({
-    type: "fetch",
-    allowEmpty: false,
-    locale,
-  });
+  const search = useFetchSearch({ locale });
 
   return (
-    <SearchDialog
-      search={search}
-      onSearchChange={setSearch}
-      isLoading={query.isLoading}
-      {...props}
-    >
+    <SearchDialog {...search} {...props}>
       <SearchDialogOverlay />
       <SearchDialogContent>
         <SearchDialogHeader>
@@ -64,13 +55,7 @@ export default function HelpSearch({
         </SearchDialogHeader>
         <SearchDialogList
           className="[&_.prose]:prose-neutral dark:[&_.prose]:prose-invert"
-          items={
-            search.length === 0
-              ? popular
-              : query.data !== "empty"
-                ? query.data
-                : null
-          }
+          defaultItems={popular}
         />
       </SearchDialogContent>
       <SearchDialogFooter>{/* footer items */}</SearchDialogFooter>

@@ -70,10 +70,7 @@ export type AbuseEmailOutcome =
   | { routed: "ignored"; reason: string };
 
 export type RoutingStep =
-  | "address-tag"
-  | "in-reply-to"
-  | "subject-token"
-  | "known-sender";
+  "address-tag" | "in-reply-to" | "subject-token" | "known-sender";
 
 /** Cases a message can still be filed against. */
 const LIVE_STATUSES = [

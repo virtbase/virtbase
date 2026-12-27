@@ -244,8 +244,7 @@ export const DEFAULT_RESPONSE_HOURS = 24;
  * "already closed" need different answers on screen.
  */
 export type AwaitCustomerResult =
-  | { handed: true }
-  | { handed: false; reason: "no_customer" | "settled" };
+  { handed: true } | { handed: false; reason: "no_customer" | "settled" };
 
 export const awaitCustomerResponse = async ({
   db,

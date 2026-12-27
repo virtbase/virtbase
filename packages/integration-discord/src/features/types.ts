@@ -43,8 +43,7 @@ export const unlinked = <T extends APIInteraction>(
 
 /** A bare function requires a linked account; `unlinked()` opts out. */
 export type Entry<T extends APIInteraction> =
-  | LinkedHandler<T>
-  | UnlinkedEntry<T>;
+  LinkedHandler<T> | UnlinkedEntry<T>;
 
 /**
  * One coherent slice of what the bot can do.

@@ -36,7 +36,6 @@ export default async function HelpLayout({
         enabled: true,
         SearchDialog: HelpSearch,
         options,
-        preload: false,
       }}
       theme={{
         enabled: false,

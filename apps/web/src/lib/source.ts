@@ -15,20 +15,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import type { I18nConfig } from "fumadocs-core/i18n";
+import { defineI18n } from "fumadocs-core/i18n";
+import type { MetaData, PageData, StaticSource } from "fumadocs-core/source";
+import { loader, update } from "fumadocs-core/source";
+import type { Locale } from "next-intl";
+
+import { defaultLocale, locales } from "@/i18n/config.ts";
 import {
   authorCollection,
   glossaryCollection,
   helpArticleCollection,
   legalCollection,
   marketingCollection,
-} from "fdx-source/server.ts";
-import type { I18nConfig } from "fumadocs-core/i18n";
-import { defineI18n } from "fumadocs-core/i18n";
-import { loader } from "fumadocs-core/source";
-import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
-import type { Locale } from "next-intl";
-
-import { defaultLocale, locales } from "@/i18n/config.ts";
+} from "@/lib/collections.ts";
 
 const i18nConfig: I18nConfig = {
   languages: [...locales],
@@ -52,9 +52,40 @@ const i18n = defineI18n(i18nConfig);
  */
 const translatedI18n = defineI18n({ ...i18nConfig, fallbackLanguage: null });
 
+type DatedPage = PageData & {
+  lastModified?: Date | undefined;
+  pinnedLastModified?: Date | undefined;
+};
+
+/**
+ * A collection as a loader source, dated by its frontmatter where a document
+ * sets `lastModified` itself and by its newest commit everywhere else.
+ */
+function toSource<Page extends DatedPage>(collection: {
+  toFumadocsSource: () => StaticSource<{ pageData: Page; metaData: MetaData }>;
+}) {
+  return update(collection.toFumadocsSource())
+    .page((page) => ({
+      ...page,
+      data: {
+        ...page.data,
+        lastModified: page.data.pinnedLastModified ?? page.data.lastModified,
+      },
+    }))
+    .build();
+}
+
+const sources = {
+  legal: toSource(legalCollection),
+  marketing: toSource(marketingCollection),
+  helpArticles: toSource(helpArticleCollection),
+  authors: toSource(authorCollection),
+  glossary: toSource(glossaryCollection),
+};
+
 export const legal = loader({
   baseUrl: "/legal",
-  source: toFumadocsSource(legalCollection, []),
+  source: sources.legal,
   i18n,
 });
 
@@ -64,19 +95,19 @@ export const legal = loader({
  */
 export const marketing = loader({
   baseUrl: "/",
-  source: toFumadocsSource(marketingCollection, []),
+  source: sources.marketing,
   i18n,
 });
 
 export const helpArticles = loader({
   baseUrl: "/help/article",
-  source: toFumadocsSource(helpArticleCollection, []),
+  source: sources.helpArticles,
   i18n,
 });
 
 export const authors = loader({
   baseUrl: "/authors",
-  source: toFumadocsSource(authorCollection, []),
+  source: sources.authors,
   i18n,
 });
 
@@ -86,7 +117,7 @@ export const authors = loader({
  */
 export const glossary = loader({
   baseUrl: "/help/glossary",
-  source: toFumadocsSource(glossaryCollection, []),
+  source: sources.glossary,
   i18n,
 });
 
@@ -97,27 +128,27 @@ export const glossary = loader({
 const translated = {
   legal: loader({
     baseUrl: "/legal",
-    source: toFumadocsSource(legalCollection, []),
+    source: sources.legal,
     i18n: translatedI18n,
   }),
   marketing: loader({
     baseUrl: "/",
-    source: toFumadocsSource(marketingCollection, []),
+    source: sources.marketing,
     i18n: translatedI18n,
   }),
   helpArticles: loader({
     baseUrl: "/help/article",
-    source: toFumadocsSource(helpArticleCollection, []),
+    source: sources.helpArticles,
     i18n: translatedI18n,
   }),
   authors: loader({
     baseUrl: "/authors",
-    source: toFumadocsSource(authorCollection, []),
+    source: sources.authors,
     i18n: translatedI18n,
   }),
   glossary: loader({
     baseUrl: "/help/glossary",
-    source: toFumadocsSource(glossaryCollection, []),
+    source: sources.glossary,
     i18n: translatedI18n,
   }),
 };

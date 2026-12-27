@@ -59,11 +59,7 @@ export type SignalSubject =
  * `terminate` is reachable only by an operator.
  */
 export type EnforcementLevel =
-  | "none"
-  | "throttle"
-  | "isolate"
-  | "power_off"
-  | "terminate";
+  "none" | "throttle" | "isolate" | "power_off" | "terminate";
 
 /**
  * Something that happened and that somebody thinks we should know about.

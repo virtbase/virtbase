@@ -18,12 +18,7 @@
 import type { Money } from "./common.ts";
 
 export type PaymentStatus =
-  | "pending"
-  | "processing"
-  | "succeeded"
-  | "failed"
-  | "cancelled"
-  | "refunded";
+  "pending" | "processing" | "succeeded" | "failed" | "cancelled" | "refunded";
 
 export interface CreatePaymentInput {
   /**

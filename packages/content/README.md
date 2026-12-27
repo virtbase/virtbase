@@ -1,8 +1,8 @@
 # @virtbase/content
 
 MDX for the public website. This package holds no code and is never imported —
-`apps/web/source.config.ts` points `fumadocs-mdx` at these directories and
-compiles them into `apps/web/.source` at build time.
+`apps/web/src/lib/collections.ts` points `fumadocs-mdx` at these directories,
+which compiles them when the web app is built.
 
 It is a workspace package rather than a plain directory so that Turborepo
 tracks content edits: `@virtbase/web` depends on it, so changing an MDX file
@@ -128,7 +128,8 @@ to Markdown image syntax; a path in a JSX attribute is passed through as it is.
 
 A document's `lastModified` - the "last updated" date on help and legal pages
 and `<lastmod>` in the sitemap - is the date of the newest commit that touched
-the file, read from git at build time by the Fumadocs `lastModified` plugin.
+the file, read from git at build time by the `lastModified` option of the
+collections.
 
 Git cannot tell a real edit from a mechanical one. Moving a file, reformatting
 it or rewriting its image paths all count as changes. When that makes a date
@@ -172,7 +173,7 @@ The templates themselves are listed in
 ## Adding a document
 
 1. Write `<collection>/en/<slug>.mdx` with the frontmatter its collection's
-   schema requires (`apps/web/source.config.ts`).
+   schema requires (`apps/web/src/lib/collections.ts`).
 2. Add the other locales by hand, or leave them to fall back to `en`.
 
 Frontmatter `title` and `description` feed page metadata, so treat them as the

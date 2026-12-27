@@ -16,7 +16,6 @@
  */
 
 import { ADMIN_HOSTNAMES, API_HOSTNAMES, APP_HOSTNAMES } from "@virtbase/utils";
-import contentCollections from "fdx-source/browser.ts";
 import { isMarkdownPreferred } from "fumadocs-core/negotiation";
 import type { NextRequest, ProxyConfig } from "next/server";
 import { NextResponse } from "next/server";
@@ -25,6 +24,7 @@ import createMiddleware from "next-intl/middleware";
 import { locales } from "@/i18n/config.ts";
 import { routing } from "@/i18n/routing.public.ts";
 import { HOME_DISCOVERY_LINKS } from "@/lib/api-discovery.ts";
+import { contentDocuments } from "@/lib/content-documents.ts";
 import { AdminMiddleware } from "@/lib/middleware/admin.ts";
 import { ApiMiddleware } from "@/lib/middleware/api.ts";
 import { AppMiddleware } from "@/lib/middleware/app.ts";
@@ -46,13 +46,6 @@ export const config: ProxyConfig = {
 };
 
 const intlMiddleware = createMiddleware(routing);
-
-const content = {
-  marketing: contentCollections.marketingCollection.raw,
-  legal: contentCollections.legalCollection.raw,
-  help: contentCollections.helpArticleCollection.raw,
-  authors: contentCollections.authorCollection.raw,
-};
 
 /**
  * Ensure that the locale cookie is set the first time the user visits the
@@ -98,7 +91,7 @@ export default async function proxy(req: NextRequest) {
   const [locale, ...segments] = req.nextUrl.pathname.split("/").filter(Boolean);
   if (
     hasLocale(locales, locale) &&
-    isMissingContent(content, locale, segments)
+    isMissingContent(contentDocuments, locale, segments)
   ) {
     return rewriteToNotFound(req, locale);
   }

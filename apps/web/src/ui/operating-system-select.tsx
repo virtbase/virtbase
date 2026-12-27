@@ -77,7 +77,7 @@ export function OperatingSystemSelect({
             variant="outline"
             className={cn(
               "justify-between",
-              !value && "!dark:bg-input text-muted-foreground",
+              !value && "text-muted-foreground",
               className,
             )}
             {...props}
@@ -177,7 +177,7 @@ export function OperatingSystemSelect({
 
 function RecommendedBadge({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono font-normal text-[10px] text-muted-foreground opacity-100">
+    <div className="pointer-events-none inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-normal text-muted-foreground opacity-100 select-none">
       {children}
     </div>
   );

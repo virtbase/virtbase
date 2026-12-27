@@ -37,14 +37,8 @@ export const { GET } = createFromSource(helpArticles, {
       url: page.url,
       title: page.data.title,
       description: page.data.description,
-      structuredData: page.data.structuredData,
+      structuredData: await page.data.structuredData(),
       breadcrumbs: category ? [category.title] : [],
     };
-  },
-  localeMap: {
-    de: { language: "german" },
-    en: { language: "english" },
-    fr: { language: "french" },
-    nl: { language: "dutch" },
   },
 });

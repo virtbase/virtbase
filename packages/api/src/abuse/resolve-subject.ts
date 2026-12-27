@@ -30,10 +30,7 @@ import type { SignalSubject } from "@virtbase/ports";
 type Database = typeof database;
 
 export type SignalAttribution =
-  | "unattributed"
-  | "attributed"
-  | "stale"
-  | "ambiguous";
+  "unattributed" | "attributed" | "stale" | "ambiguous";
 
 export interface ResolvedSubject {
   attribution: SignalAttribution;

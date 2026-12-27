@@ -2,7 +2,6 @@
   "extends": ["@virtbase/tsconfig/nextjs.json", "@virtbase/tsconfig/bun.json"],
   "compilerOptions": {
     "paths": {
-      "fdx-source/*": ["./.source/*"],
       "@/*": ["./src/*"]
     },
     "plugins": [

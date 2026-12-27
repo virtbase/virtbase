@@ -79,42 +79,44 @@ export default async function GlossaryPage() {
   cacheTag("home", locale);
 
   const { title, description } = await getGlossaryText(locale);
-  const terms = getGlossary(locale);
+  const terms = await Promise.all(
+    getGlossary(locale).map(async (term) => {
+      const { body } = await term.data.load();
+      return { ...term, Body: body };
+    }),
+  );
 
   return (
     <>
       <HelpHeader />
-      <main className="relative border-border border-t">
+      <main className="relative border-t border-border">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-4 gap-10 px-3 py-10 lg:px-4 xl:px-0">
           <div className="col-span-4 flex flex-col space-y-8 sm:col-span-3 sm:pr-10">
             <HelpBreadcrumb title={title} />
             <div className="flex flex-col space-y-4">
-              <h1 className="font-medium text-3xl leading-snug sm:text-4xl">
+              <h1 className="text-3xl leading-snug font-medium sm:text-4xl">
                 {title}
               </h1>
               <p className="text-muted-foreground">{description}</p>
             </div>
             <div className="flex flex-col divide-y divide-border">
-              {terms.map((term) => {
-                const Body = term.data.body;
-                return (
-                  <section
-                    key={getTermId(term)}
-                    id={getTermId(term)}
-                    className="scroll-mt-20 py-6 first:pt-0"
-                  >
-                    <h2 className="font-medium text-foreground text-xl">
-                      {term.data.title}
-                    </h2>
-                    <p className="mt-2 font-medium text-foreground/90">
-                      {term.data.description}
-                    </p>
-                    <Prose className="mt-2">
-                      <Body components={helpMdxComponents} />
-                    </Prose>
-                  </section>
-                );
-              })}
+              {terms.map((term) => (
+                <section
+                  key={getTermId(term)}
+                  id={getTermId(term)}
+                  className="scroll-mt-20 py-6 first:pt-0"
+                >
+                  <h2 className="text-xl font-medium text-foreground">
+                    {term.data.title}
+                  </h2>
+                  <p className="mt-2 font-medium text-foreground/90">
+                    {term.data.description}
+                  </p>
+                  <Prose className="mt-2">
+                    <term.Body components={helpMdxComponents} />
+                  </Prose>
+                </section>
+              ))}
             </div>
           </div>
           <nav

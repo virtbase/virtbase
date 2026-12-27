@@ -105,7 +105,7 @@ export default async function HelpArticlePage({
     notFound();
   }
 
-  const MDX = page.data.body;
+  const { body: MDX, toc } = await page.data.load();
 
   const { title, description, lastModified } = page.data;
 
@@ -127,12 +127,12 @@ export default async function HelpArticlePage({
         lastModified={lastModified}
         authors={authors}
       />
-      <main className="relative border-border border-t">
+      <main className="relative border-t border-border">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-4 gap-10 px-3 py-10 lg:px-4 xl:px-0">
           <div className="col-span-4 flex flex-col space-y-8 sm:col-span-3 sm:pr-10">
             <HelpBreadcrumb category={category} title={title} />
             <div className="flex flex-col space-y-4">
-              <h1 className="font-medium text-3xl leading-snug sm:text-4xl">
+              <h1 className="text-3xl leading-snug font-medium sm:text-4xl">
                 {title}
               </h1>
               <p className="text-muted-foreground">{description}</p>
@@ -147,11 +147,11 @@ export default async function HelpArticlePage({
             />
           </div>
           <div className="sticky top-20 col-span-1 hidden self-start sm:block">
-            <TableOfContents items={page.data.toc} />
+            <TableOfContents items={toc} />
             <Separator className="mt-10 mb-5" />
             <IntlLink
               href="/contact"
-              className="text-muted-foreground text-xs transition-colors hover:text-foreground/80"
+              className="text-xs text-muted-foreground transition-colors hover:text-foreground/80"
               prefetch={false}
             >
               {t("Still have questions? Contact us")}

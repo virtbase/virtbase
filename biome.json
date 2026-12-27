@@ -23,6 +23,21 @@
       "tailwindDirectives": true
     }
   },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "tailwind": {
+    "stylesheet": "./apps/web/src/styles/globals.css",
+    "mergeFunctions": ["clsx", "cn"],
+    "variantFunctions": ["cva"]
+  },
   "assist": {
     "actions": {
       "source": {
@@ -110,12 +125,9 @@
       "nursery": {
         "useExhaustiveSwitchCases": "error",
         "useReactCompiler": "warn",
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "warn",
-          "fix": "safe",
-          "options": {
-            "functions": ["clsx", "cva", "cn"]
-          }
+          "fix": "safe"
         }
       }
     }
@@ -156,6 +168,22 @@
         "rules": {
           "style": {
             "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/__tests__/**",
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "packages/test-utils/**",
+        "packages/ui/src/calendar.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
           }
         }
       }

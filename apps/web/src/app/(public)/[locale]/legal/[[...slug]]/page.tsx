@@ -109,7 +109,7 @@ export default async function LegalPage({
 
   const lastModified = page.data.lastModified;
 
-  const MDX = page.data.body;
+  const { body: MDX, toc } = await page.data.load();
 
   // Rendered into `public/` before the build by `scripts/legal-pdfs.ts`, for
   // every page in every locale, so the link always has a file behind it.
@@ -120,7 +120,7 @@ export default async function LegalPage({
     <main>
       <BlockWrapper variant="hero-full">
         <div className="mx-auto flex max-w-md flex-col items-center px-4 py-16 text-center">
-          <h1 className="mt-5 text-center font-medium text-4xl text-foreground sm:text-5xl sm:leading-[1.15]">
+          <h1 className="mt-5 text-center text-4xl font-medium text-foreground sm:text-5xl sm:leading-[1.15]">
             {page.data.title}
           </h1>
           <a
@@ -142,14 +142,14 @@ export default async function LegalPage({
           </div>
           <div className="hidden md:block">
             <div className="sticky top-20 flex-col">
-              <TableOfContents items={page.data.toc} maxDepth={2} />
+              <TableOfContents items={toc} maxDepth={2} />
             </div>
           </div>
         </div>
       </BlockWrapper>
       <BlockWrapper className="px-4 py-10">
         {lastModified && (
-          <p className="text-center text-muted-foreground text-sm">
+          <p className="text-center text-sm text-muted-foreground">
             {t("Last updated: {date}", {
               date: format.dateTime(lastModified),
             })}

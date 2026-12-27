@@ -23,8 +23,7 @@ import type { FieldDescriptor } from "@virtbase/validators";
  * specific configured target when the dispatcher is fanning out.
  */
 export type NotificationAudience =
-  | { kind: "user"; userId: string }
-  | { kind: "operator"; targetId?: string };
+  { kind: "user"; userId: string } | { kind: "operator"; targetId?: string };
 
 export type NotificationSeverity = "info" | "warning" | "critical";
 

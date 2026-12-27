@@ -75,11 +75,7 @@ export default function ServerFirewallDemo(
           </div>
           <Field>
             <Label htmlFor="proto">{t("Protocol")}</Label>
-            <Button
-              variant="outline"
-              className="justify-between !dark:bg-input"
-              id="proto"
-            >
+            <Button variant="outline" className="justify-between" id="proto">
               <div className="flex items-center gap-2">tcp</div>
               <ChevronsUpDown className="opacity-50" />
             </Button>

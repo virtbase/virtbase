@@ -52,10 +52,7 @@ export function FirewallProtocolSelect({
       <PopoverTrigger asChild>
         <Button
           variant="outline"
-          className={cn(
-            "justify-between",
-            !value && "!dark:bg-input text-muted-foreground",
-          )}
+          className={cn("justify-between", !value && "text-muted-foreground")}
           {...props}
         >
           <div className="flex items-center gap-2">{value ? value : "*"}</div>

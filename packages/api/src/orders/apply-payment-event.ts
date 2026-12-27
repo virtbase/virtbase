@@ -21,9 +21,7 @@ import { orders, paymentEvents, payments } from "@virtbase/db/schema";
 import { transitionOrder } from "./transition-order.ts";
 
 export type NormalisedPaymentEventType =
-  | "payment.succeeded"
-  | "payment.failed"
-  | "payment.refunded";
+  "payment.succeeded" | "payment.failed" | "payment.refunded";
 
 export interface NormalisedPaymentEvent {
   /** The provider's event id — not the payment id. */

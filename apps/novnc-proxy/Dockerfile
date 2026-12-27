@@ -7,6 +7,10 @@
 # The result is the proxy compiled into one executable (`bun build --compile`)
 # on distroless/base: glibc, CA certificates and a non-root user, no shell and
 # no package manager. The executable needs nothing from the image but libc.
+#
+# Bun is held at 1.4.3. From 1.4.4 on, the proxy no longer cuts off a node that
+# has stopped reading ("then terminates it" in `proxy.test.ts` fails), and the
+# executable embeds the Bun that builds it.
 
 FROM oven/bun:1.4.3@sha256:ec06c3b6cea04192ae6770c434f668ca41d343ad19fa6472216c7b48be39c598 AS pruner
 WORKDIR /app
@@ -28,7 +32,7 @@ RUN bun run compile && cp dist/novnc-proxy /novnc-proxy
 FROM scratch AS binary
 COPY --from=builder /novnc-proxy /novnc-proxy
 
-FROM gcr.io/distroless/base-debian13:nonroot@sha256:9039a88709bcc2bacf5a2faac331d65dd6840f763f225ad9594cc0c67bcd0fba
+FROM gcr.io/distroless/base-debian13:nonroot@sha256:7088bf1cdc94a65af4e0d5ad94518ed489a372dec1ece38ff4411c6c15fb5864
 COPY --from=builder /novnc-proxy /usr/local/bin/novnc-proxy
 ENV PORT=8443
 EXPOSE 8443

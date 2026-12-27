@@ -93,7 +93,7 @@ export function ServerCustomImageSelect({
             variant="outline"
             className={cn(
               "justify-between",
-              !value && "!dark:bg-input text-muted-foreground",
+              !value && "text-muted-foreground",
               className,
             )}
             {...props}

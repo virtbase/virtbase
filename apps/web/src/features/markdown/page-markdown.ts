@@ -16,7 +16,6 @@
  */
 
 import { PUBLIC_DOMAIN } from "@virtbase/utils";
-import type { DocMethods } from "fumadocs-mdx/runtime/types";
 import type { Locale } from "next-intl";
 import { getExtracted } from "next-intl/server";
 import { getAuthor } from "@/features/authors/authors.ts";
@@ -39,10 +38,24 @@ import {
   matchPublicRoute,
   publicPath,
 } from "@/lib/public-routes.ts";
-import { helpArticles, legal, marketing } from "@/lib/source.ts";
+import {
+  authors,
+  glossary,
+  helpArticles,
+  legal,
+  marketing,
+} from "@/lib/source.ts";
 import { getMarkdownComponents } from "@/ui/mdx/markdown-components.tsx";
 
-type Document = { data: Pick<DocMethods, "getText"> };
+/** The part of a loader that Markdown is rendered through. */
+type MarkdownSource = {
+  getPage: (
+    slugs: string[],
+    options: { language: string; props: Record<string, unknown> },
+  ) =>
+    | { data: { getText: (type: "processed") => Promise<string> } }
+    | undefined;
+};
 
 /**
  * Links and images written as site-relative paths - `/en/legal/privacy`, a
@@ -53,9 +66,16 @@ function absolutize(markdown: string) {
   return markdown.replace(/\]\((<?)\//g, `]($1${PUBLIC_DOMAIN}/`);
 }
 
-async function render(document: Document, locale: Locale) {
+/** A document's body, each MDX component written as Markdown of its own. */
+async function render(source: MarkdownSource, slugs: string[], locale: Locale) {
   const components = await getMarkdownComponents(locale);
-  return absolutize(await document.data.getText("processed", { components }));
+  const page = source.getPage(slugs, {
+    language: locale,
+    props: { components },
+  });
+  if (!page) throw new Error(`No document at ${locale}/${slugs.join("/")}.`);
+
+  return absolutize(await page.data.getText("processed"));
 }
 
 function list(articles: HelpArticle[]) {
@@ -102,7 +122,7 @@ async function helpGlossary(locale: Locale) {
       [
         `## ${term.data.title}`,
         term.data.description,
-        await render(term, locale),
+        await render(glossary, term.slugs, locale),
       ].join("\n\n"),
     ),
   );
@@ -125,7 +145,7 @@ async function author(locale: Locale, slug: string) {
       .filter(Boolean)
       .map((link) => `- <${link}>`)
       .join("\n"),
-    await render(page, locale),
+    await render(authors, page.slugs, locale),
     articles.length > 0 && `## ${t("Help articles")}`,
     list(articles),
   ]
@@ -141,7 +161,7 @@ async function helpArticle(page: HelpArticle, locale: Locale) {
   return [
     `# ${title}`,
     description,
-    await render(page, locale),
+    await render(helpArticles, page.slugs, locale),
     relatedArticles.length > 0 && `## ${t("Related articles")}`,
     list(relatedArticles),
   ]
@@ -158,11 +178,11 @@ async function document(route: ContentRoute, locale: Locale) {
     case "legal": {
       const page = legal.getPage(route.slugs, locale);
       if (!page) return null;
-      return `# ${page.data.title}\n\n${await render(page, locale)}`;
+      return `# ${page.data.title}\n\n${await render(legal, page.slugs, locale)}`;
     }
     case "marketing": {
       const page = marketing.getPage(route.slugs, locale);
-      return page ? render(page, locale) : null;
+      return page ? render(marketing, page.slugs, locale) : null;
     }
     default:
       return null;

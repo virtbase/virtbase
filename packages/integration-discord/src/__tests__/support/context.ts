@@ -192,10 +192,12 @@ export const modalData = (
   fields: Record<string, string>,
 ): APIModalSubmission => ({
   custom_id: customId,
-  components: Object.entries(fields).map(([id, value]) => ({
+  components: Object.entries(fields).map(([id, value], index) => ({
     type: ComponentType.Label,
+    id: index * 2 + 1,
     component: {
       type: ComponentType.TextInput,
+      id: index * 2 + 2,
       custom_id: `input:${id}`,
       value,
     },

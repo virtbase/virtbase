@@ -19,7 +19,7 @@
  * The help center's categories, in the order they are shown. Each is served at
  * `/<locale>/help/category/<slug>`.
  *
- * Kept free of imports: the frontmatter schema in `source.config.ts` and the
+ * Kept free of imports: the frontmatter schema in `collections.ts` and the
  * proxy both read it, and neither may pull in React or next-intl. Titles,
  * descriptions and icons live in `features/help/categories.tsx`.
  */
