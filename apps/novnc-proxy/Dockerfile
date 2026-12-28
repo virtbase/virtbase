@@ -12,12 +12,12 @@
 # has stopped reading ("then terminates it" in `proxy.test.ts` fails), and the
 # executable embeds the Bun that builds it.
 
-FROM oven/bun:1.4.3@sha256:ec06c3b6cea04192ae6770c434f668ca41d343ad19fa6472216c7b48be39c598 AS pruner
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS pruner
 WORKDIR /app
 COPY . .
 RUN bunx turbo@2.11.7 prune @virtbase/novnc-proxy --docker
 
-FROM oven/bun:1.4.3@sha256:ec06c3b6cea04192ae6770c434f668ca41d343ad19fa6472216c7b48be39c598 AS builder
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS builder
 WORKDIR /app
 COPY --from=pruner /app/out/json/ .
 RUN bun install --frozen-lockfile --ignore-scripts
